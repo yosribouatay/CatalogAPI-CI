@@ -12,8 +12,9 @@ namespace IntegrationTests.Fixtures
     public class CustomWebApplicationFactory : WebApplicationFactory<Program>
     {
         // Base SQL Server dediee EXCLUSIVEMENT aux tests
-        public const string TestConnectionString =
-            "Server=(localdb)\\mssqllocaldb;Database=CatalogDB_Test;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True";
+        public static readonly string TestConnectionString =
+    Environment.GetEnvironmentVariable("TEST_CONNECTION_STRING")
+    ?? "Server=(localdb)\\mssqllocaldb;Database=CatalogDB_Test;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True";
 
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
